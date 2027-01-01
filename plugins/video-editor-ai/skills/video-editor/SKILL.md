@@ -1,6 +1,6 @@
 ---
 name: video-editor
-description: Review supplied footage, advise whether to reshoot, and edit videos, reels, shorts, interviews, or highlights. Use for feedback on sound, light, framing, or delivery, and for trimming, captions, and export with local FFmpeg. Also use for requests such as видеомонтажёр, видеоредактор, видеомонтаж, 视频剪辑, 视频编辑, or 剪辑视频.
+description: Review supplied footage, advise whether to reshoot, and edit videos, reels, shorts, interviews, or highlights. Use for feedback on sound, light, framing, or delivery, and for trimming, captions, and export with local FFmpeg. Also use for requests such as видеомонтажёр, видеоредактор, видеомонтаж, 视频剪辑, 视频编辑, or 剪辑视频. Plan and check story continuity across shots, including illustrated stories, recurring characters, props and locations (раскадровка, визуальная непрерывность).
 ---
 
 # Video Editor
@@ -12,6 +12,49 @@ Take an edit from source footage to a reviewed export. Reuse the project's exist
 - Identify the footage, audience, platform, target length and aspect ratio, language, and deliverables. Inspect the actual source files and their durations, streams, frame rates, and orientation. Use the project's folders or separate raw media, references, editable work, and exports.
 - For speech-driven edits, use existing captions or a timecoded transcript. If neither is available, ask for a transcript or use the available audio to check timing directly. Verify names, numbers, and the lines used in the edit against the audio.
 - If references are supplied, use up to five to derive a compact style guide. Note recurring choices about hook, cut rhythm, framing, caption typography, motion, transitions, B-roll, color, and sound. Cite timestamps for observations. Use these principles to make an original edit and keep reference material separate from export assets.
+
+## Story continuity (story-continuity)
+
+Use this workflow for storyboards, illustrated sequences and edits where the viewer must recognize a person, object or place across shots. Start before producing variants. For a single continuity fix, trace just the affected element. Skip this workflow for an exact trim, caption conversion or routine export unless a continuity check was requested.
+
+### Establish the world once
+
+Read the brief, timed narration and accepted corrections. Reuse the current shot list, supplied artwork, models and approved frames. Give recurring elements stable IDs. Keep one compact continuity sheet in the edit plan, with links to the best reference for each ID. For a short sequence, a few annotated frames and rows suffice. Distinguish approved facts, working assumptions and unresolved details. Keep uncertain features out of view or flag the missing reference when it affects the shot.
+
+| Record | Capture only what later shots depend on |
+| --- | --- |
+| Visual guide | Medium, palette swatches under neutral light, texture, proportions, framing, light direction and time-of-day variants. Separate material color from illumination. |
+| Character sheet | Silhouette and height against a shared scale, face and anatomy, markings, wardrobe, props, handedness and expressions. Pair a full view with face detail and the angles the sequence uses. |
+| Object sheet | Dimensions relative to a character, materials, construction, moving parts, hinges, contact points and wear. Match front, side and reverse views to one sketch or model. |
+| Location map | Sketch a top-down plan with fixed landmarks, entrances, windows, furniture, clearances and walking paths. Mark camera positions, viewing arrows, action axis, sightlines and light sources. Add an elevation or simple block model when height, overlap or perspective matters. |
+
+Keep each element's ID and approved reference revision across cuts and camera changes. Compare markings on the same anatomical side and prop proportions from equivalent angles. Account for occlusion, foreshortening and changes in light before flagging a mismatch.
+
+For complex geometry, place cameras around one layout and derive the visible surfaces from it. Check door swing and hardware from both sides. Screen left can reverse when the camera turns. Track the sun, moon and distant landmarks by viewing direction. An off-screen object still occupies space.
+
+### Attach changes to story beats
+
+Extend each relevant timeline row with:
+
+`shot/time | beat | camera and framing | reference IDs + revision | state in → action → state out | sound cue | check`
+
+Carry the last known state across cutaways. Record the cause of each change in wardrobe, position, occupancy, damage, lighting or weather. Distinguish a replacement from a changed state of the same object. Include the starting pose, support, reach and ending pose for physical actions. Use the current cut times and one timebase. Keep source timecodes separate from edit timecodes.
+
+Example: cabin A has one narrow door. After the rebuild, cabin B has double doors. In B's rear row the wolf, bear, empty mouse bed and stove are adjacent in that order. The window by the stove overlooks the night sky. In the closer view the wolf falls outside the crop. The bear sits on his own mattress, feet in the aisle, reaching the mouse's quilt. Her bed is now occupied. Reject an invented chair, a moved bed or an unexplained costume change.
+
+### Test the difficult shots first
+
+1. Before batch work, compare a wide view, a reverse or side view and a close view of the hardest interaction side by side, where applicable. Use supplied stills, annotated crops or a written layout if artwork is missing. Mark unverified views explicitly. The local media rules below still apply.
+2. Check identity, eye lines, scale, vanishing lines, limb and furniture counts, floor contact, occlusion and room for movement. Check against the reference and the preceding and following states. Resolve contradictions in the shared layout before revising dependent shots.
+3. Preview a representative transition with narration at normal speed and phone size. For quiet bedtime scenes, favor a stable camera, gentle transitions and small motivated changes such as a flame or a star. Keep these choices specific to the brief. Anchor details to the artwork, vary timing and position, and compare stationary edges before and during motion. If an isolated layer lacks a clean background, hold the illustration still. Avoid stretching, blurring or rocking the whole frame to simulate movement.
+4. Match each sound to its source or a deliberate off-screen cue. For unexpected noise, compare voice, ambience, effects and music separately at the reported time, then replay the mix. Preserve natural pauses. Check the agreed crop, caption mode and credit timing without covering faces or shrinking the picture.
+
+### Revise only what changed
+
+1. If a shot drifts, restore the approved design. Advance the reference revision only when the design itself changes by agreement. Record where the new revision applies. Find every affected shot by ID, including reverse views, reflections and later returns.
+2. After a timing change, remap downstream sound, captions and graphics. Reuse matching renders when inputs, timing, effects and encoding agree. Include both sides of dissolves and any sound tails in the rebuild.
+3. After repair, check the corrected feature in every occurrence within that scope. Group frames by ID on a contact sheet and label them with shot and edit time. Replay moving details, reveals and joins in sequence. Check an unchanged neighbor for regressions where available. Record the timecode, expected state, observation and repair. Mark any view you could not verify and report remaining gaps.
+4. Verify the assembled export's joins, duration and cue sync against the latest approved timeline. Keep the original timeline for source tracing and rollback. Distinguish sampled checks from full playback.
 
 ## Review the footage and decide whether to reshoot
 

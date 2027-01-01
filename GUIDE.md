@@ -31,6 +31,12 @@ idea can develop within one continuous shot. There is no universal rule to cut
 every three seconds and no guarantee of better retention. Without viewer data,
 engagement assessments remain editorial hypotheses.
 
+### Keep a story consistent across shots
+
+Send a wide view, the approved character and prop designs, and the shot list you have. A sketch is enough to place doors, windows and furniture. Ask the agent to compare the trickiest reverse angle and close-up before making the whole sequence. A detail hidden by the camera angle may be fine. A lamp that changes shape in two matching views needs a closer look.
+
+Mark the shot where a change takes effect. Check later appearances, including reflections, and list views that still need evidence. If you remove two seconds before a line at 00:17, keep the source timecode and check the line and caption at 00:15 in the new cut.
+
 ### Example prompts
 
 - **Review.** “Review these clips for a 20-second salon promo. Give me timecoded
@@ -110,6 +116,12 @@ revisions retain previous decisions so you can restore one cut in a new version.
 склейки каждые три секунды и гарантии роста удержания нет. Без данных о зрителях
 оценка вовлечённости остаётся редакторской гипотезой.
 
+### Как сохранить детали от сцены к сцене
+
+Передай агенту общий план, утверждённые рисунки героев и предметов, список сцен. Чтобы показать, где стоят кровати и куда открывается дверь, хватит схемы комнаты от руки. Сначала сравни общий план, вид с обратной стороны и крупный план. Пятнышко на мордочке может скрыться при повороте головы. Если при том же ракурсе оно оказалось над другим глазом, стоит проверить рисунок.
+
+Укажи, с какого кадра действует правка. Попроси сверить все следующие появления предмета, включая отражения, и отметить, какие ракурсы проверить не удалось. Если до реплики на 00:17 вырезали две секунды, в исходнике её время останется прежним. В новой версии проверь голос и субтитры на 00:15.
+
 ### Примеры запросов
 
 - **Разбор.** «Посмотри эти клипы для 20-секундной рекламы салона. Отметь по
@@ -186,6 +198,12 @@ revisions retain previous decisions so you can restore one cut in a new version.
 节奏取决于受众、内容和形式。演示、反应或新观点也可以在一个连续镜头中发展。
 没有每三秒必须切换镜头的通用规则，也不能保证提升留存率。没有观众数据时，
 吸引力评估仍是编辑判断，有待验证。
+
+### 保持镜头之间的连贯性
+
+提供全景图、确认过的角色和道具设定，以及现有的分镜表。一张手绘平面图就能标出门窗和家具的位置。先对照全景、反打和特写，再制作其余镜头。角色转头时，眼睛上方的斑点可能被挡住。如果在相同角度下斑点换到了另一只眼睛上方，就需要复查。
+
+说明改动从哪个镜头开始生效。请智能体核对之后每次出现的细节，包括镜中的倒影，并列出无法核实的角度。如果在原片 00:17 的台词前删去两秒，保留原始时间码，在新版 00:15 核对声音和字幕。
 
 ### 提示词示例
 

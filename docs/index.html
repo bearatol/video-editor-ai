@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; img-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'">
 <title>ИИ-видеомонтажёр для Claude Code и Codex | Video Editor AI</title>
-<meta name="description" content="ИИ-видеоредактор для Claude Code и Codex. Разбор исходников, монтаж интервью и коротких роликов с таймкодами, субтитры и локальный экспорт через FFmpeg.">
+<meta name="description" content="ИИ-видеомонтажёр для Claude Code и Codex. Проверяй, как выглядят герои и предметы в разных сценах, собирай ролики с субтитрами и экспортируй их через FFmpeg.">
 <link rel="canonical" href="https://bearatol.github.io/video-editor-ai/">
 <link rel="alternate" hreflang="ru" href="https://bearatol.github.io/video-editor-ai/">
 <link rel="alternate" hreflang="en" href="https://bearatol.github.io/video-editor-ai/en/">
@@ -15,7 +15,7 @@
 <meta property="og:locale" content="ru_RU">
 <meta property="og:site_name" content="Video Editor AI">
 <meta property="og:title" content="ИИ-видеомонтажёр для Claude Code и Codex">
-<meta property="og:description" content="ИИ-видеоредактор для Claude Code и Codex. Разбор исходников, монтаж интервью и коротких роликов с таймкодами, субтитры и локальный экспорт через FFmpeg.">
+<meta property="og:description" content="ИИ-видеомонтажёр для Claude Code и Codex. Проверяй, как выглядят герои и предметы в разных сценах, собирай ролики с субтитрами и экспортируй их через FFmpeg.">
 <meta property="og:url" content="https://bearatol.github.io/video-editor-ai/">
 <meta property="og:image" content="https://bearatol.github.io/video-editor-ai/assets/video-editor-ai-diagram.jpg">
 <meta property="og:image:width" content="1200">
@@ -36,8 +36,8 @@
     <div>
       <p class="kicker">Навык для Claude Code и Codex</p>
       <h1 id="title">ИИ-видеомонтажёр<span>для твоих исходников</span></h1>
-      <p class="lead">Дай агенту запись и монтажное задание. Он подскажет, что оставить или переснять, предложит склейки с таймкодами и при наличии FFmpeg соберёт ролик.</p>
-      <div class="actions"><a class="primary" href="#install">Как установить</a><a href="#dialogue">Пример монтажа ↓</a></div>
+      <p class="lead">Дай агенту запись или раскадровку. Он поможет заметить нестыковки между сценами, подскажет, что переснять, и составит план монтажа с таймкодами.</p>
+      <div class="actions"><a class="primary" href="#install">Как установить</a><a href="#continuity">Сравнить кадры ↓</a></div>
     </div>
     <div class="reel" id="example">
       <div class="brief"><strong>Запрос к ИИ</strong><p>Сделай из интервью вертикальный ролик. Оставь паузу перед главной репликой.</p></div>
@@ -50,6 +50,24 @@
     </div>
   </section>
   <section class="capabilities" aria-label="Навык для Claude Code и Codex"><article><h2>Разбор съёмки</h2><p>Проверь звук, кадр, свет и подачу. Узнай, что можно исправить монтажом и что лучше переснять.</p></article><article><h2>Склейки и субтитры</h2><p>Согласуй порядок реплик, перебивки и субтитры для коротких роликов, интервью, Reels и Shorts.</p></article><article><h2>Локальный экспорт</h2><p>Собери согласованную версию через FFmpeg в локальной сессии с доступом к исходникам.</p></article></section>
+  <section id="continuity" class="split" aria-labelledby="continuity-title">
+    <div class="section-intro">
+      <p class="kicker">Пример проверки · 0.2.0</p>
+      <h2 id="continuity-title">Почему в зеркале другое окно?</h2>
+      <p>Звери построили новый дом. В старой двери было квадратное окошко, в новой оно круглое. А художник по привычке нарисовал в зеркале старую дверь.</p>
+      <p>Дай агенту раскадровку и рисунки обоих домов. Попроси сверить дверь во всех сценах после переезда и отметить, где её плохо видно.</p>
+    </div>
+    <div class="comparison">
+      <input type="checkbox" id="fix" aria-controls="shots result">
+      <label for="fix">Показать исправление</label>
+      <ol class="shots" id="shots">
+        <li><span>Кадр 03</span><i aria-hidden="true"></i>Старый дом</li>
+        <li><span>Кадр 08</span><i aria-hidden="true"></i>Новый дом</li>
+        <li><span>Кадр 24</span><i aria-hidden="true"></i>В зеркале</li>
+      </ol>
+      <p id="result" aria-live="polite"><span>В кадре 24 осталось квадратное окошко.</span><span>В кадре 24 окошко стало круглым. Старый дом в кадре 3 остался прежним.</span></p>
+    </div>
+  </section>
   <section id="dialogue" class="split" aria-labelledby="story">
     <div class="section-intro"><p class="kicker">Вымышленный диалог</p><h2 id="story">Оставь паузу. Верни реплику.</h2><p>Агент объясняет, почему оставил паузу, и точечно правит следующий вариант по твоим замечаниям.</p><a href="https://github.com/bearatol/video-editor-ai/blob/main/EXAMPLES.md#русский">Больше примеров на GitHub ↗</a></div>
     <div class="conversation"><div class="message"><strong>Ты</strong><p>Сделай из записи салона вертикальный ролик на 20 секунд. Вырежи паузы.</p></div><div class="message"><strong>Video Editor AI</strong><p>Паузу на 00:07 после «Я только чуть-чуть подровняю» я бы оставил. Она работает на шутку. Сокращу вступление и предложу превью с субтитрами.</p></div><div class="message"><strong>Ты</strong><p>Оставь паузу. Верни реплику с 00:12. Субтитры оставь на том же месте.</p></div><div class="message"><strong>Video Editor AI</strong><p>Верну реплику в новой версии, сохраню положение субтитров и проверю синхронизацию.</p></div></div>
@@ -62,13 +80,13 @@
       &quot;source&quot;: {
         &quot;source&quot;: &quot;github&quot;,
         &quot;repo&quot;: &quot;bearatol/video-editor-ai&quot;,
-        &quot;ref&quot;: &quot;v0.1.1&quot;
+        &quot;ref&quot;: &quot;v0.2.0&quot;
       }
     }
   }
 }</code></pre><p>Рядом с полем сообщения открой «+» → Add plugins или Plugins → Browse plugins. Выбери источник Video Editor AI, затем Video Editor AI → Install.</p></li><li>Codex Desktop. Клонируй репозиторий через GitHub Desktop и открой эту папку как проект. После перезапуска приложения открой Plugins, выбери источник Video Editor AI и установи плагин для этого проекта. <a href="https://github.com/bearatol/video-editor-ai">GitHub</a>.</li><li>Claude в браузере. Скачай ZIP навыка, затем открой Customize → Skills → Create skill → Upload a skill. Это загружает только навык. Доступ к локальным файлам и FFmpeg зависит от среды. <a href="./assets/video-editor-skill.zip" download>Скачать ZIP навыка</a>.</li></ol></div></details>
 <details><summary>Запросом к агенту</summary><div><p>Вставь в локальный Claude Code или Codex с доступом к проекту и инструментам:</p><blockquote>Установи Video Editor AI из https://github.com/bearatol/video-editor-ai для текущего проекта. Открой официальную инструкцию проекта, выбери способ для этой среды и проверь, что появился навык video-editor. Если среда требует одобрения, запроси его. FFmpeg пока не устанавливай.</blockquote></div></details>
-<details><summary>Через APM</summary><div><p>Если APM уже установлен, выполни из папки проекта. APM подключит навык к обоим агентам и запишет версию в apm.lock.yaml.</p><pre><code>apm install bearatol/video-editor-ai/plugins/video-editor-ai#v0.1.1 --target claude,codex</code></pre></div></details>
+<details><summary>Через APM</summary><div><p>Если APM уже установлен, выполни из папки проекта. APM подключит навык к обоим агентам и запишет версию в apm.lock.yaml.</p><pre><code>apm install bearatol/video-editor-ai/plugins/video-editor-ai#v0.2.0 --target claude,codex</code></pre></div></details>
 <details><summary>Через skills.sh</summary><div><p>Если доступен Node.js 22.20+, установи навык из текущей папки проекта и выбери агента в мастере установки.</p><pre><code>npx skills@1.9.0 add bearatol/video-editor-ai --skill video-editor</code></pre><a href="https://skills.sh/bearatol/video-editor-ai/video-editor">Карточка в skills.sh</a></div></details>
 <details><summary>Нативные команды</summary><div><p>Claude Code</p><pre><code>/plugin marketplace add bearatol/video-editor-ai
 /plugin install video-editor-ai@video-editor-ai-plugins</code></pre><p>Codex CLI</p><pre><code>codex plugin marketplace add bearatol/video-editor-ai --ref main

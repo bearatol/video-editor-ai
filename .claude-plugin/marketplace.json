@@ -7,7 +7,7 @@
     {
       "name": "video-editor-ai",
       "source": "./plugins/video-editor-ai",
-      "description": "Review footage, plan timecoded cuts, refine captions, and export local edits with FFmpeg."
+      "description": "Review footage, check continuity across shots, plan timecoded cuts, refine captions, and export locally with FFmpeg."
     }
   ],
   "metadata": {

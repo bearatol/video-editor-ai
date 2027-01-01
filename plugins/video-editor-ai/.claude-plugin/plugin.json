@@ -1,7 +1,7 @@
 {
   "name": "video-editor-ai",
-  "version": "0.1.1",
-  "description": "Review footage, plan timecoded cuts, refine captions, and export local edits with FFmpeg.",
+  "version": "0.2.0",
+  "description": "Review footage, check continuity across shots, plan timecoded cuts, refine captions, and export locally with FFmpeg.",
   "author": {
     "name": "Mikhail Diesperov"
   },

@@ -8,11 +8,11 @@
 
 ![Video Editor AI banner](docs/assets/video-editor-ai-diagram.jpg)
 
-An AI video editing skill for Claude Code and Codex. Review footage, decide what to reshoot, plan a cut with source timecodes, refine captions, and export locally with FFmpeg.
+An AI video editing skill for Claude Code and Codex. Review footage, check continuity across shots, plan a cut with source timecodes, refine captions, and export locally with FFmpeg.
 
-**ИИ-видеомонтажёр для Claude Code и Codex.** Разбирает исходники, предлагает склейки с таймкодами и помогает собрать ролик локально.
+**ИИ-видеомонтажёр для Claude Code и Codex.** Ищет нестыковки между сценами, предлагает склейки с таймкодами и помогает собрать ролик локально.
 
-**适用于 Claude Code 和 Codex 的 AI 视频剪辑技能。** 检查素材，制定带时间码的剪辑方案，并使用 FFmpeg 在本地导出。
+**适用于 Claude Code 和 Codex 的 AI 视频剪辑技能。** 检查素材和镜头之间的连贯性，制定带时间码的剪辑方案，并使用 FFmpeg 在本地导出。
 
 [Русский](https://bearatol.github.io/video-editor-ai/) · [English](https://bearatol.github.io/video-editor-ai/en/) · [简体中文](https://bearatol.github.io/video-editor-ai/zh/) · [skills.sh](https://skills.sh/bearatol/video-editor-ai/video-editor)
 
@@ -31,7 +31,7 @@ An AI video editing skill for Claude Code and Codex. Review footage, decide what
       "source": {
         "source": "github",
         "repo": "bearatol/video-editor-ai",
-        "ref": "v0.1.1"
+        "ref": "v0.2.0"
       }
     }
   }
@@ -49,7 +49,7 @@ Paste into a local Claude Code or Codex session that can access the project and 
 With [APM](https://microsoft.github.io/apm/getting-started/installation/) installed, run this from the project directory. This installs the skill for Claude Code and Codex and pins a release in `apm.lock.yaml`.
 
 ```sh
-apm install bearatol/video-editor-ai/plugins/video-editor-ai#v0.1.1 --target claude,codex
+apm install bearatol/video-editor-ai/plugins/video-editor-ai#v0.2.0 --target claude,codex
 ```
 
 ### skills.sh
@@ -77,6 +77,14 @@ codex plugin add video-editor-ai@video-editor-ai-plugins
 ```
 
 After installation, open a fresh session and select `video-editor`. The native Claude Code plugin adds `/video-editor-ai:video-editor`.
+
+## Story continuity in 0.2.0
+
+A character turns around. Should the patch over her eye move to the other side of the screen? Give the agent the approved design and both shots. It can compare the same side of her face across camera angles, flag a misplaced patch and tell you which views it could not verify.
+
+For a longer sequence, start with a floor plan, character references and a shot list. After a change, check every affected shot, including reflections. After a trim, check captions and audio against the latest approved cut.
+
+[Try the illustrated example](https://bearatol.github.io/video-editor-ai/en/#continuity) · [11 manual review scenarios](tests/scenarios/video-editor.md)
 
 ## Example requests
 
